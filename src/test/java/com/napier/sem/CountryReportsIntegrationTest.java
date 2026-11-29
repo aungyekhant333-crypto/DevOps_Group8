@@ -76,6 +76,26 @@ class CountryReportsIntegrationTest {
         assertPopulationDescending(actual);
     }
 
+    @Test
+    void shouldReturnEmptyListWhenContinentDoesNotExist() {
+
+        List<Country> actual =
+                countryReports.getCountriesByContinent("__NO_SUCH_CONTINENT__");
+
+        assertNotNull(actual);
+        assertTrue(actual.isEmpty());
+    }
+
+    @Test
+    void shouldReturnEmptyListWhenRegionDoesNotExist() {
+
+        List<Country> actual =
+                countryReports.getCountriesByRegion("__NO_SUCH_REGION__");
+
+        assertNotNull(actual);
+        assertTrue(actual.isEmpty());
+    }
+
     private List<Country> getExpectedCountries(String sql)
             throws Exception {
 
