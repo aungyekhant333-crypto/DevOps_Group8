@@ -102,6 +102,25 @@ class TopCitiesReportsIntegrationTest {
         );
     }
 
+
+    @Test
+    void shouldDisplayMessageWhenNoCitiesExistInRegion() {
+        String region = "__NO_SUCH_REGION__";
+
+        String output = captureOutput(
+                () -> TopCitiesRegionReport.showReport(region, LIMIT)
+        );
+
+        assertTrue(output.contains(
+                "--- Top " + LIMIT + " Cities in " + region + " ---"
+        ));
+
+        assertTrue(output.contains(
+                "No cities found for region: " + region
+        ));
+    }
+
+
     @Test
     void shouldReturnTopCitiesInRangoonDistrict() throws Exception {
         String sql = """
