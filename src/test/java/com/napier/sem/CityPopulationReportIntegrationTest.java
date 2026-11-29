@@ -67,4 +67,30 @@ class CityPopulationReportIntegrationTest {
             );
         }
     }
+
+    @Test
+    void shouldDisplayMessageWhenCityDoesNotExist() {
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        try (PrintStream capturedOut =
+                     new PrintStream(output, true, StandardCharsets.UTF_8)) {
+
+            System.setOut(capturedOut);
+            CityPopulationReport.showPopulation("__NO_SUCH_CITY__");
+
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        String reportOutput = output.toString(StandardCharsets.UTF_8);
+
+        assertTrue(reportOutput.contains(
+                "City not found: __NO_SUCH_CITY__"
+        ));
+        assertTrue(reportOutput.contains(
+                "Please check the name and try again."
+        ));
+    }
 }
