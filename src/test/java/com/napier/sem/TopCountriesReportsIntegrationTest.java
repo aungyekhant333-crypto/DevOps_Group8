@@ -141,6 +141,24 @@ class TopCountriesReportsIntegrationTest {
                 "Please enter a number greater than zero."
         ));
     }
+
+    @Test
+    void shouldDisplayMessageWhenNoCountriesExistForContinent() {
+        String output = captureOutput(
+                () -> TopCountriesContinentReport.showReport(
+                        "__NO_SUCH_CONTINENT__", LIMIT
+                )
+        );
+
+        assertTrue(output.contains(
+                "--- Top " + LIMIT + " Countries in __NO_SUCH_CONTINENT__ ---"
+        ));
+
+        assertTrue(output.contains(
+                "No countries found for continent: __NO_SUCH_CONTINENT__"
+        ));
+    }
+
     private void assertReportMatchesDatabase(
             Runnable report,
             String sql,
