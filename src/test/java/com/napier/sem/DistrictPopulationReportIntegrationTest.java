@@ -52,4 +52,30 @@ class DistrictPopulationReportIntegrationTest {
                 String.format("%,d", expectedPopulation)
         ));
     }
+
+    @Test
+    void shouldDisplayMessageWhenDistrictDoesNotExist() {
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        try (PrintStream capturedOut =
+                     new PrintStream(output, true, StandardCharsets.UTF_8)) {
+
+            System.setOut(capturedOut);
+            DistrictPopulationReport.showPopulation("__NO_SUCH_DISTRICT__");
+
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        String reportOutput = output.toString(StandardCharsets.UTF_8);
+
+        assertTrue(reportOutput.contains(
+                "District not found: __NO_SUCH_DISTRICT__"
+        ));
+        assertTrue(reportOutput.contains(
+                "Please check the name and try again."
+        ));
+    }
 }
