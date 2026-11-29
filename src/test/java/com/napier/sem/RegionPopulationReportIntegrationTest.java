@@ -50,4 +50,30 @@ class RegionPopulationReportIntegrationTest {
                 String.format("%,d", expectedPopulation)
         ));
     }
+
+    @Test
+    void shouldDisplayMessageWhenRegionDoesNotExist() {
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        try (PrintStream capturedOut =
+                     new PrintStream(output, true, StandardCharsets.UTF_8)) {
+
+            System.setOut(capturedOut);
+            RegionPopulationReport.showPopulation("__NO_SUCH_REGION__");
+
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        String reportOutput = output.toString(StandardCharsets.UTF_8);
+
+        assertTrue(reportOutput.contains(
+                "Region not found: __NO_SUCH_REGION__"
+        ));
+        assertTrue(reportOutput.contains(
+                "Please check the name and try again."
+        ));
+    }
 }
