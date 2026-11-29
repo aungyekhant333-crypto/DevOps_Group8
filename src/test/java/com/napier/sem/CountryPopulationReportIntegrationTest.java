@@ -49,4 +49,30 @@ class CountryPopulationReportIntegrationTest {
                 String.format("%,d", expectedPopulation)
         ));
     }
+
+    @Test
+    void shouldDisplayMessageWhenCountryDoesNotExist() {
+
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        PrintStream originalOut = System.out;
+
+        try (PrintStream capturedOut =
+                     new PrintStream(output, true, StandardCharsets.UTF_8)) {
+
+            System.setOut(capturedOut);
+            CountryPopulationReport.showPopulation("__NO_SUCH_COUNTRY__");
+
+        } finally {
+            System.setOut(originalOut);
+        }
+
+        String reportOutput = output.toString(StandardCharsets.UTF_8);
+
+        assertTrue(reportOutput.contains(
+                "Country not found: __NO_SUCH_COUNTRY__"
+        ));
+        assertTrue(reportOutput.contains(
+                "Please check the spelling and try again."
+        ));
+    }
 }
