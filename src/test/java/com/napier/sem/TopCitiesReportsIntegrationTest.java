@@ -105,23 +105,43 @@ class TopCitiesReportsIntegrationTest {
     @Test
     void shouldReturnTopCitiesInRangoonDistrict() throws Exception {
         String sql = """
-                SELECT city.Name AS City,
-                       country.Name AS Country,
-                       COALESCE(city.District, '') AS District,
-                       city.Population
-                FROM city
-                JOIN country ON city.CountryCode = country.Code
-                WHERE city.District = ?
-                ORDER BY city.Population DESC, city.Name ASC
-                LIMIT ?
-                """;
+            SELECT city.Name AS City,
+                   country.Name AS Country,
+                   COALESCE(city.District, '') AS District,
+                   city.Population
+            FROM city
+            JOIN country ON city.CountryCode = country.Code
+            WHERE city.District = ?
+            ORDER BY city.Population DESC, city.Name ASC
+            LIMIT ?
+            """;
+
         assertReportMatchesDatabase(
                 () -> TopCitiesDistrictReport.showReport(
-                        "Rangoon (Yangon)", LIMIT
+                        "Rangoon [Yangon]", LIMIT
                 ),
-                sql, "Rangoon (Yangon)", LIMIT,
-                "--- Top " + LIMIT + " Cities in Rangoon (Yangon) ---"
+                sql, "Rangoon [Yangon]", LIMIT,
+                "--- Top " + LIMIT + " Cities in Rangoon [Yangon] ---"
         );
+    }
+
+    @Test
+    void shouldDisplayMessageWhenNoCitiesExistInDistrict() {
+        String district = "__NO_SUCH_DISTRICT__";
+
+        String output = captureOutput(
+                () -> TopCitiesDistrictReport.showReport(district, LIMIT)
+        );
+
+        // Check that the report heading is displayed.
+        assertTrue(output.contains(
+                "--- Top " + LIMIT + " Cities in " + district + " ---"
+        ));
+
+        // Check that the no-results message is displayed.
+        assertTrue(output.contains(
+                "No cities found for district: " + district
+        ));
     }
 
     @Test
