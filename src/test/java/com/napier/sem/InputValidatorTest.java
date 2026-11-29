@@ -8,6 +8,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
         * Unit tests for the InputValidator utility class.
         * Verifies the acceptance of positive integers and rejection of invalid input.
  */
+/**
+ * Unit tests for InputValidator.
+ *
+ * These tests verify that positive integer input is accepted and that zero,
+ * negative numbers, alphabetic input and decimal values are rejected.
+ */
 class InputValidatorTest {
 
     /**

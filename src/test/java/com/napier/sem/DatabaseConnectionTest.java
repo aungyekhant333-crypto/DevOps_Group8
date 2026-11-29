@@ -9,6 +9,12 @@ import java.sql.SQLException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Integration tests for DatabaseConnection.
+ *
+ * These tests verify that the application can establish a connection to
+ * the World database successfully.
+ */
 class DatabaseConnectionTest {
 
     @Test

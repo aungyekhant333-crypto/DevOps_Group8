@@ -15,6 +15,14 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * Integration tests for CountryPopulationBreakdownReport.
+ *
+ * These tests verify that the report displays every country's total,
+ * urban and non-urban population, together with the corresponding
+ * percentages. They compare the report output against independently
+ * calculated database results and check alphabetical ordering.
+ */
 class CountryPopulationBreakdownReportIntegrationTest {
 
     @Test

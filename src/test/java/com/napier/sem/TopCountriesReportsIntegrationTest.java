@@ -13,6 +13,13 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Integration tests for the top countries reports.
+ *
+ * These tests verify top country results worldwide, by continent and by
+ * region. They also check result ordering, empty-result messages and
+ * validation of invalid report inputs and limits.
+ */
 class TopCountriesReportsIntegrationTest {
 
     private static final int LIMIT = 5;

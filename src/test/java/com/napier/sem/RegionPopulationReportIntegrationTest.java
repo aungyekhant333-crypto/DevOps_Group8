@@ -11,6 +11,12 @@ import java.sql.Statement;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Integration tests for RegionPopulationReport.
+ *
+ * These tests verify that the report displays the correct population for
+ * Southeast Asia and handles requests for regions that do not exist.
+ */
 class RegionPopulationReportIntegrationTest {
 
     @Test

@@ -11,6 +11,13 @@ import java.sql.Statement;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Integration tests for WorldPopulationReport.
+ *
+ * These tests verify that the world population report displays the correct
+ * total population by comparing its output with independently retrieved
+ * data from the World database.
+ */
 class WorldPopulationReportIntegrationTest {
 
     @Test

@@ -10,6 +10,13 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Integration tests for CountryReports.
+ *
+ * These tests verify that country reports return the correct countries
+ * worldwide, by continent and by region. They also check population ordering
+ * and the handling of unknown continents and regions.
+ */
 class CountryReportsIntegrationTest {
 
     private final CountryReports countryReports = new CountryReports();

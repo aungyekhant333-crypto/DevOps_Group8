@@ -11,6 +11,13 @@ import java.sql.Statement;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Integration tests for CountryPopulationReport.
+ *
+ * These tests verify that the report displays the correct population for
+ * Myanmar and handles requests for countries that do not exist. They check
+ * both the reported population figures and appropriate not-found messages.
+ */
 class CountryPopulationReportIntegrationTest {
 
     @Test

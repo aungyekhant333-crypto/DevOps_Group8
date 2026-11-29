@@ -21,6 +21,13 @@ import static org.junit.jupiter.api.Assertions.*;
  * order.
  */
 
+/**
+ * Integration tests for PopulationReport.
+ *
+ * These tests verify that regional population reports display accurate
+ * total, urban and non-urban population figures and percentages. They also
+ * check that regions are displayed in alphabetical order.
+ */
 class PopulationReportIntegrationTest {
 
     @Test

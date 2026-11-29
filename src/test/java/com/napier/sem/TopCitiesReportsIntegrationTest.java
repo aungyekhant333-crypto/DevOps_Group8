@@ -13,6 +13,13 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Integration tests for the top cities reports.
+ *
+ * These tests verify top city results worldwide, by continent, country,
+ * region and district. They also check result ordering, empty-result
+ * messages and validation of invalid report inputs and limits.
+ */
 class TopCitiesReportsIntegrationTest {
 
     private static final int LIMIT = 5;

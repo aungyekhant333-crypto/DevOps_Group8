@@ -14,6 +14,13 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+/**
+ * Integration tests for LanguageSpeakersReport.
+ *
+ * These tests verify that the report calculates and displays estimated
+ * worldwide speakers for the major languages using data from the World
+ * database.
+ */
 class LanguageSpeakersReportIntegrationTest {
 
     @Test

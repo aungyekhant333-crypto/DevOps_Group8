@@ -13,6 +13,14 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Integration tests for CityPopulationReport.
+ *
+ * These tests verify that the report displays the correct population details
+ * for Rangoon (Yangon), including its country code and district. They also
+ * check that an appropriate message is displayed when a requested city
+ * cannot be found.
+ */
 class CityPopulationReportIntegrationTest {
 
     @Test

@@ -4,6 +4,12 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+/**
+ * Unit tests for the Country class.
+ *
+ * These tests verify that the Country object's getters return the correct
+ * country code, name, continent, region, population and capital ID.
+ */
 class CountryTest {
 
     @Test

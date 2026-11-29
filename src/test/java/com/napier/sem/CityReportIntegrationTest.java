@@ -14,6 +14,14 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Integration tests for CityReport.
+ *
+ * These tests verify that city reports return accurate records worldwide,
+ * by continent, region, country and district. They compare the displayed
+ * city details against independent database queries and check that the
+ * results follow the expected population ordering.
+ */
 class CityReportIntegrationTest {
 
     @Test

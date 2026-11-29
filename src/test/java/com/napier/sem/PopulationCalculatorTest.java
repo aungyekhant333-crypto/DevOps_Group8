@@ -4,6 +4,13 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Unit tests for PopulationCalculator.
+ *
+ * These tests verify population breakdown calculations, including total,
+ * urban and non-urban populations and their percentages. They also cover
+ * zero population, no urban population and entirely urban population cases.
+ */
 class PopulationCalculatorTest {
 
     @Test

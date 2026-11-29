@@ -13,6 +13,14 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Integration tests for CapitalCityReports.
+ *
+ * These tests verify that capital city reports return accurate results for
+ * the whole world, Asia and Southeast Asia. They also check the top capital
+ * city reports, comparing the displayed records, population values and
+ * ordering against independently retrieved database results.
+ */
 class CapitalCityReportsIntegrationTest {
 
     private static final int LIMIT = 5;

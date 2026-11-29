@@ -11,6 +11,12 @@ import java.sql.Statement;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Integration tests for DistrictPopulationReport.
+ *
+ * These tests verify that the report displays the correct population for
+ * the Yangon district and handles requests for districts that do not exist.
+ */
 class DistrictPopulationReportIntegrationTest {
 
     @Test
