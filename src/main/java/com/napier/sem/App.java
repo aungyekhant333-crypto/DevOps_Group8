@@ -83,8 +83,8 @@ public class App {
         final String CONTINENT = "Asia";
         final String REGION = "Southeast Asia";
         final String COUNTRY = "Myanmar";
-        final String DISTRICT = "Yangon";
-        final String CITY = "Yangon";
+        final String DISTRICT = "Rangoon [Yangon]";
+        final String CITY = "Rangoon (Yangon)";
         final int TOP_N = 10;
 
         System.out.println("==============================================");
