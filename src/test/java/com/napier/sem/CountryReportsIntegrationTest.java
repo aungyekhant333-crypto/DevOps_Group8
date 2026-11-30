@@ -14,8 +14,8 @@ import static org.junit.jupiter.api.Assertions.*;
  * Integration tests for CountryReports.
  *
  * These tests verify that country reports return the correct countries
- * worldwide, by continent and by region. They also check population ordering
- * and the handling of unknown continents and regions.
+ * worldwide, by continent and by region. They also check capital city names,
+ * population ordering and the handling of unknown continents and regions.
  */
 class CountryReportsIntegrationTest {
 
@@ -25,8 +25,18 @@ class CountryReportsIntegrationTest {
     void shouldReturnAllCountriesOrderedByPopulation() throws Exception {
 
         List<Country> expected = getExpectedCountries(
-                "SELECT Code, Name, Continent, Region, Population, Capital " +
-                        "FROM country ORDER BY Population DESC"
+                """
+                SELECT
+                    c.Code,
+                    c.Name,
+                    c.Continent,
+                    c.Region,
+                    c.Population,
+                    ci.Name AS Capital
+                FROM country c
+                LEFT JOIN city ci ON c.Capital = ci.ID
+                ORDER BY c.Population DESC, c.Name ASC
+                """
         );
 
         List<Country> actual = countryReports.getCountriesByPopulation();
@@ -42,9 +52,19 @@ class CountryReportsIntegrationTest {
     void shouldReturnCountriesInAsiaOrderedByPopulation() throws Exception {
 
         List<Country> expected = getExpectedCountries(
-                "SELECT Code, Name, Continent, Region, Population, Capital " +
-                        "FROM country WHERE Continent = 'Asia' " +
-                        "ORDER BY Population DESC"
+                """
+                SELECT
+                    c.Code,
+                    c.Name,
+                    c.Continent,
+                    c.Region,
+                    c.Population,
+                    ci.Name AS Capital
+                FROM country c
+                LEFT JOIN city ci ON c.Capital = ci.ID
+                WHERE c.Continent = 'Asia'
+                ORDER BY c.Population DESC, c.Name ASC
+                """
         );
 
         List<Country> actual =
@@ -54,9 +74,11 @@ class CountryReportsIntegrationTest {
         assertFalse(actual.isEmpty());
 
         assertCountriesMatch(expected, actual);
+
         assertTrue(actual.stream().allMatch(
                 country -> "Asia".equals(country.getContinent())
         ));
+
         assertPopulationDescending(actual);
     }
 
@@ -65,9 +87,19 @@ class CountryReportsIntegrationTest {
             throws Exception {
 
         List<Country> expected = getExpectedCountries(
-                "SELECT Code, Name, Continent, Region, Population, Capital " +
-                        "FROM country WHERE Region = 'Southeast Asia' " +
-                        "ORDER BY Population DESC"
+                """
+                SELECT
+                    c.Code,
+                    c.Name,
+                    c.Continent,
+                    c.Region,
+                    c.Population,
+                    ci.Name AS Capital
+                FROM country c
+                LEFT JOIN city ci ON c.Capital = ci.ID
+                WHERE c.Region = 'Southeast Asia'
+                ORDER BY c.Population DESC, c.Name ASC
+                """
         );
 
         List<Country> actual =
@@ -77,9 +109,11 @@ class CountryReportsIntegrationTest {
         assertFalse(actual.isEmpty());
 
         assertCountriesMatch(expected, actual);
+
         assertTrue(actual.stream().allMatch(
                 country -> "Southeast Asia".equals(country.getRegion())
         ));
+
         assertPopulationDescending(actual);
     }
 
@@ -119,7 +153,7 @@ class CountryReportsIntegrationTest {
                         resultSet.getString("Continent"),
                         resultSet.getString("Region"),
                         resultSet.getInt("Population"),
-                        resultSet.getInt("Capital")
+                        resultSet.getString("Capital")
                 ));
             }
         }
@@ -135,14 +169,22 @@ class CountryReportsIntegrationTest {
 
             Country expectedCountry = expected.get(i);
             Country actualCountry = actual.get(i);
-            assertEquals(expectedCountry.getCode(), actualCountry.getCode());
-            assertEquals(expectedCountry.getName(), actualCountry.getName());
+
+            assertEquals(expectedCountry.getCode(),
+                    actualCountry.getCode());
+
+            assertEquals(expectedCountry.getName(),
+                    actualCountry.getName());
+
             assertEquals(expectedCountry.getContinent(),
                     actualCountry.getContinent());
+
             assertEquals(expectedCountry.getRegion(),
                     actualCountry.getRegion());
+
             assertEquals(expectedCountry.getPopulation(),
                     actualCountry.getPopulation());
+
             assertEquals(expectedCountry.getCapital(),
                     actualCountry.getCapital());
         }

@@ -565,17 +565,20 @@ public class App {
             return;
         }
 
-        System.out.printf("%-5s %-35s %-20s %-25s %15s%n",
-                "Code", "Country", "Continent", "Region", "Population");
-        System.out.println("-".repeat(106));
+        System.out.printf("%-5s %-30s %-20s %-25s %15s %-25s%n",
+                "Code", "Country", "Continent", "Region",
+                "Population", "Capital");
+
+        System.out.println("-".repeat(125));
 
         for (Country country : countries) {
-            System.out.printf("%-5s %-35s %-20s %-25s %,15d%n",
+            System.out.printf("%-5s %-30s %-20s %-25s %,15d %-25s%n",
                     country.getCode(),
                     country.getName(),
                     country.getContinent(),
                     country.getRegion(),
-                    country.getPopulation());
+                    country.getPopulation(),
+                    country.getCapital() == null ? "Unknown" : country.getCapital());
         }
     }
 
