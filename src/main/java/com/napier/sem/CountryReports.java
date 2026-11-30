@@ -23,9 +23,16 @@ public class CountryReports {
         List<Country> countries = new ArrayList<>();
 
         String query = """
-                SELECT Code, Name, Continent, Region, Population, Capital
-                FROM country
-                ORDER BY Population DESC
+                SELECT
+                    c.Code,
+                    c.Name,
+                    c.Continent,
+                    c.Region,
+                    c.Population,
+                    ci.Name AS Capital
+                FROM country c
+                LEFT JOIN city ci ON c.Capital = ci.ID
+                ORDER BY c.Population DESC, c.Name ASC
                 """;
 
         try (Connection connection = DatabaseConnection.getConnection();
@@ -40,7 +47,7 @@ public class CountryReports {
                         resultSet.getString("Continent"),
                         resultSet.getString("Region"),
                         resultSet.getInt("Population"),
-                        resultSet.getInt("Capital")
+                        resultSet.getString("Capital")
                 );
 
                 countries.add(country);
@@ -67,11 +74,18 @@ public class CountryReports {
         List<Country> countries = new ArrayList<>();
 
         String query = """
-            SELECT Code, Name, Continent, Region, Population, Capital
-            FROM country
-            WHERE Continent = ?
-            ORDER BY Population DESC
-            """;
+        SELECT
+            c.Code,
+            c.Name,
+            c.Continent,
+            c.Region,
+            c.Population,
+            ci.Name AS Capital
+        FROM country c
+        LEFT JOIN city ci ON c.Capital = ci.ID
+        WHERE c.Continent = ?
+        ORDER BY c.Population DESC, c.Name ASC
+        """;
 
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(query)) {
@@ -88,7 +102,7 @@ public class CountryReports {
                             resultSet.getString("Continent"),
                             resultSet.getString("Region"),
                             resultSet.getInt("Population"),
-                            resultSet.getInt("Capital")
+                            resultSet.getString("Capital")
                     );
 
                     countries.add(country);
@@ -116,11 +130,18 @@ public class CountryReports {
         List<Country> countries = new ArrayList<>();
 
         String query = """
-            SELECT Code, Name, Continent, Region, Population, Capital
-            FROM country
-            WHERE Region = ?
-            ORDER BY Population DESC
-            """;
+        SELECT
+            c.Code,
+            c.Name,
+            c.Continent,
+            c.Region,
+            c.Population,
+            ci.Name AS Capital
+        FROM country c
+        LEFT JOIN city ci ON c.Capital = ci.ID
+        WHERE c.Region = ?
+        ORDER BY c.Population DESC, c.Name ASC
+        """;
 
         try (Connection connection = DatabaseConnection.getConnection();
              PreparedStatement statement = connection.prepareStatement(query)) {
@@ -137,7 +158,7 @@ public class CountryReports {
                             resultSet.getString("Continent"),
                             resultSet.getString("Region"),
                             resultSet.getInt("Population"),
-                            resultSet.getInt("Capital")
+                            resultSet.getString("Capital")
                     );
 
                     countries.add(country);
