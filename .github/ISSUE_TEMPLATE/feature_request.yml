@@ -1,0 +1,45 @@
+﻿name: Feature Request
+description: Suggest an improvement or new feature for the Population Reporting System
+title: "[FEATURE] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for suggesting an improvement. Please explain the problem and how your idea would help users.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Motivation
+      description: What problem are you trying to solve?
+      placeholder: Describe the limitation or opportunity.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: Describe the feature or improvement you would like.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Have you considered other ways to solve this problem?
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Expected Outcome
+      description: How would we know this feature is working correctly?
+      placeholder: |
+        - The application should...
+        - The report should...
+    validations:
+      required: true

@@ -14,8 +14,9 @@
 [![Develop build](https://img.shields.io/github/actions/workflow/status/aungyekhant333-crypto/DevOps_Group8/main.yml?branch=develop&label=develop%20build&logo=github&style=flat-square&cacheSeconds=60)](https://github.com/aungyekhant333-crypto/DevOps_Group8/actions/workflows/main.yml?query=branch%3Adevelop)
 
 [![License](https://img.shields.io/github/license/aungyekhant333-crypto/DevOps_Group8.svg?style=flat-square)](https://github.com/aungyekhant333-crypto/DevOps_Group8/blob/master/LICENSE)
+[![Instruction Coverage](.github/badges/jacoco.svg)](https://github.com/aungyekhant333-crypto/DevOps_Group8/actions/workflows/main.yml)
+[![Branch Coverage](.github/badges/branches.svg)](https://github.com/aungyekhant333-crypto/DevOps_Group8/actions/workflows/main.yml)
 
-[![Releases](https://img.shields.io/github/release/aungyekhant333-crypto/DevOps_Group8/all.svg?style=flat-square)](https://github.com/aungyekhant333-crypto/DevOps_Group8/releases)
 
 **Module:** SET09803 DevOps
 **Project:** Population Reporting System
