@@ -10,10 +10,10 @@ public class Country {
     private String continent;
     private String region;
     private int population;
-    private int capital;
+    private String capital;
 
     public Country(String code, String name, String continent,
-                   String region, int population, int capital) {
+                   String region, int population, String capital) {
         this.code = code;
         this.name = name;
         this.continent = continent;
@@ -42,7 +42,7 @@ public class Country {
         return population;
     }
 
-    public int getCapital() {
+    public String getCapital() {
         return capital;
     }
 }
