@@ -1009,18 +1009,19 @@ The repository contains the application source code, automated tests, Docker con
 
 ### 15.2 Branching Strategy
 
-The team uses separate branches to organise development and manage changes.
+The team uses separate branches to organise development, code reviews and release management.
 
 | Branch | Purpose |
 |---|---|
-| `master` | Holds the main stable version of the project. |
-| `develop` | Integrates completed development work. |
-| `release` | Used to prepare and maintain release versions. |
-| `feature/*` | Supports individual features, fixes and development tasks. |
+| `master` | Contains the integrated, stable versions of the application. |
+| `develop` | Contains completed development work before release integration. |
+| `release` | Used to maintain the release-ready version of the application. |
+| `release-vX.Y.Z` | Temporary, version-specific branches used to prepare individual releases. |
+| `feature/*` | Used by team members to develop individual features, reports, documentation and tests. |
 
-Feature branches allow team members to work independently without making direct changes to the main development branches.
+Feature branches are created from the appropriate development branch. Once work is complete, changes are reviewed and merged into `develop`.
 
-Once work is completed, changes can be reviewed and integrated into the appropriate branch.
+For a release, the completed development work is integrated into a version-specific release branch. After review and successful integration, the release branch is merged into `master`.
 
 ### 15.3 Development Workflow
 
@@ -1054,13 +1055,21 @@ Meaningful commit messages help identify the purpose of each change, making it e
 
 ### 15.6 Release Management
 
-The project uses Git tags to identify important release versions.
+The project uses Git tags and GitHub Releases to identify important versions of the Population Reporting System.
 
-Release tags provide identifiable points in the repository's development history, making it easier to locate and retrieve specific versions of the application.
+Version tags provide identifiable points in the repository's development history, allowing previous versions of the application to be located and retrieved.
 
-The repository includes release milestones such as `v1.0.0`, `v1.0.1` and `v1.0.2`.
+The repository includes the following release tags:
 
-This branching and release approach helps the team organise development, review changes and maintain stable versions of the Population Reporting System.
+- `v1.0.0`
+- `v1.0.1`
+- `v1.0.2`
+- `v1.1.0`
+- `v1.1.1`
+
+Release preparation and integration are managed through version-specific release branches and pull requests. The `master` branch contains the integrated application, while the `release` branch is maintained for release management.
+
+For the latest published release information, refer to the [GitHub Releases page](https://github.com/aungyekhant333-crypto/DevOps_Group8/releases).
 
 ## 16. Team Contributions and Responsibilities
 
